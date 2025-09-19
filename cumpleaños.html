@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Cumpleaños Melanie</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #0a0a1a, #000);
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h1 {
+      position: absolute;
+      top: 8%;
+      font-size: 3em;
+      text-align: center;
+      color: #ffd700;
+      text-shadow: 0 0 15px #fffa9c, 0 0 30px #ffdd00, 0 0 50px #fff176;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fffa9c, 0 0 20px #ffdd00; }
+      to { text-shadow: 0 0 20px #fffbb5, 0 0 40px #ffe066; }
+    }
+
+    .garden {
+      display: flex;
+      gap: 60px;
+      align-items: flex-end;
+      position: relative;
+      bottom: -20px;
+    }
+
+    .flower {
+      position: relative;
+      width: 100px;
+      height: 200px;
+      animation: grow 3s ease-in-out forwards;
+    }
+
+    @keyframes grow {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .stem {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 6px;
+      height: 150px;
+      background: #2ecc71;
+      transform: translateX(-50%);
+      border-radius: 3px;
+    }
+
+    .petal {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: #ffeb3b;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #ffe066;
+      opacity: 0.9;
+    }
+
+    .petal:nth-child(1) { top: -20px; left: 10px; }
+    .petal:nth-child(2) { top: 10px; left: -20px; }
+    .petal:nth-child(3) { top: 10px; left: 40px; }
+    .petal:nth-child(4) { top: 40px; left: 10px; }
+
+    .center {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 30px;
+      height: 30px;
+      background: #ff9800;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #ffb84d;
+    }
+
+    /* Brillitos animados */
+    .sparkle {
+      position: absolute;
+      background: #fff176;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: sparkle 4s infinite;
+    }
+
+    @keyframes sparkle {
+      0%,100% { transform: scale(0.5); opacity: 0.2; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌼 Feliz Cumpleaños Melanie 💛</h1>
+
+  <div class="garden">
+    <div class="flower">
+      <div class="stem"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="center"></div>
+    </div>
+
+    <div class="flower">
+      <div class="stem"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="center"></div>
+    </div>
+
+    <div class="flower">
+      <div class="stem"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="center"></div>
+    </div>
+  </div>
+
+  <!-- Brillitos en el fondo -->
+  <script>
+    for (let i = 0; i < 30; i++) {
+      let star = document.createElement("div");
+      star.className = "sparkle";
+      star.style.width = star.style.height = Math.random() * 6 + 3 + "px";
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(star);
+    }
+  </script>
+</body>
+</html>
